@@ -29,11 +29,11 @@
     "prepare": "npm test",
     "test": "node test/run.js && node test/lint.js",
     "pretest": "npm run build:main && npm run build:loose",
-    "build": "npm run build:main && npm run build:walk && npm run build:loose && npm run build:bin",
-    "build:main": "rollup -c rollup/config.main.js",
-    "build:walk": "rollup -c rollup/config.walk.js",
-    "build:loose": "rollup -c rollup/config.loose.js && rollup -c rollup/config.loose_es.js",
-    "build:bin": "rollup -c rollup/config.bin.js",
+    "build": "node init && npm run build:main && npm run build:walk && npm run build:loose && npm run build:bin",
+    "build:main": "node init && rollup -c rollup/config.main.js",
+    "build:walk": "node init && rollup -c rollup/config.walk.js",
+    "build:loose": "node init && rollup -c rollup/config.loose.js && rollup -c rollup/config.loose_es.js",
+    "build:bin": "node init && rollup -c rollup/config.bin.js",
     "lint": "eslint src/"
   },
   "bin": {
